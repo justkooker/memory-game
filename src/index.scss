@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+ul {
+  list-style: none;
+}
 .card-container {
   perspective: 1000px;
 }
@@ -40,4 +43,47 @@
   -webkit-user-select: none;
   -ms-user-select: none;
   user-select: none;
+}
+.main-menu > li {
+  transform: translateX(0);
+  transition: transform 0.5s ease-in-out;
+}
+.main-menu > li:hover {
+  transform: translateX(8px) translateY(2px);
+}
+.gradient-text {
+  background: #e05122;
+  background: linear-gradient(
+    265deg,
+    rgba(224, 81, 34, 1) 0%,
+    rgba(247, 132, 0, 1) 22%,
+    rgba(214, 196, 32, 1) 49%,
+    rgba(219, 216, 42, 1) 69%,
+    rgba(166, 173, 101, 1) 100%
+  );
+  background-size: 150%;
+  background-position: 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  transition: background-position 0.5s ease-in-out;
+
+  &:hover {
+    background-position: 50%;
+  }
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 999;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: all;
 }
