@@ -8,7 +8,6 @@ import PageTransition from '@/components/PageTransition'
 import { useEffect } from 'react'
 import MainLayout from '@/layouts/MainLayout'
 import Auth from '@/pages/Auth'
-import { auth } from './utils/firebase'
 
 const App = () => {
   useEffect(() => {
@@ -35,6 +34,7 @@ const App = () => {
       }
     }, 1000)
   }, [])
+
   return (
     <AuthProvider>
       <MainLayout>

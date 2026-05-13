@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import { clsx } from 'clsx'
 
-import type { Card } from '../types/types'
+import type { Card, GameItem } from '@/types/types'
 
-import { fetchThemeData } from '../api/gameApi'
-import { shuffleArray } from '../utils/shuffle'
+import { fetchThemeData } from '@/api/gameApi'
+import { shuffleArray } from '@/utils/shuffle'
 import { useStore } from '@/store/store'
-import GameInfo from './GameInfo'
+import GameInfo from '@/components/GameInfo'
+import { getGameImageUrl } from '@/utils/cloudinary'
 
 const Game = () => {
   const [activeCards, setActiveCards] = useState<number[]>([])
@@ -16,10 +17,9 @@ const Game = () => {
   const [isDisabled, setIsDisabled] = useState(false)
   const increaseSteps = useStore((state) => state.increaseSteps)
   const setLoading = useStore((state) => state.setLoading)
-  const start = useStore((state) => state.start)
-  const stop = useStore((state) => state.stop)
-  const cells = 36
-  const pairsQuantity: number = cells / 2
+  // const cells = 36
+  // const pairsQuantity: number = cells / 2
+  const pairsQuantity: number = 2
 
   const preloadImages = (urls: string[]): Promise<void[]> => {
     return Promise.all(
@@ -40,13 +40,14 @@ const Game = () => {
       setLoading(true)
       const theme = await fetchThemeData('mlp')
       const shuffledData = shuffleArray(theme.items)
-      setCardBack(theme.basePath + '/' + theme.cardBack)
+      const cardBackImgUrl = getGameImageUrl(theme.cardBackImageId)
 
+      setCardBack(cardBackImgUrl)
       const uniqueCards = Array.from({ length: pairs }, (_, index) => ({
         pairId: index,
         isFlipped: false,
         isCompleted: false,
-        image: theme.basePath + '/' + shuffledData[index].img,
+        image: getGameImageUrl(shuffledData[index].imageId),
       }))
         .flatMap((pairItem) => {
           return [
@@ -66,8 +67,10 @@ const Game = () => {
         })
         .sort(() => Math.random() - 0.5)
       setCards(uniqueCards)
+
       const imageUrls = uniqueCards.map((card) => card.image)
-      imageUrls.push(theme.basePath + '/' + theme.cardBack)
+      imageUrls.push(cardBackImgUrl)
+
       await preloadImages(imageUrls)
       setLoading(false)
     } catch (error) {

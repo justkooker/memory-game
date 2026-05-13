@@ -5,3 +5,16 @@ export interface Card {
   isCompleted: boolean
   image: string
 }
+
+export interface GameItem {
+  id: string
+  name: string
+  imageId: string
+  themeId: string
+}
+
+export interface ThemeData {
+  name: string
+  cardBackImageId: string
+  items: GameItem[]
+}

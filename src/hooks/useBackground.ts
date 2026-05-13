@@ -16,6 +16,7 @@ export const useBodyBg = () => {
     const backgroundMap: Record<string, BackgroundConfig> = {
       '/': { type: 'video', source: spaceBg },
       '/login': { type: 'image', source: '' },
+      '/game': { type: 'image', source: '' },
     }
     return backgroundMap[pathname]
   }, [pathname])
