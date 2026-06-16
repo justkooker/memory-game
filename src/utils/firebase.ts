@@ -4,13 +4,13 @@ import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyDZ6dXTCqAUjPJNRXGCuowsA6lp1nnxj0E',
-  authDomain: 'memory-cards-94c4a.firebaseapp.com',
-  projectId: 'memory-cards-94c4a',
-  storageBucket: 'memory-cards-94c4a.firebasestorage.app',
-  messagingSenderId: '624621252424',
-  appId: '1:624621252424:web:3b410d7348c914cb758d7d',
-  measurementId: 'G-4X0Z038K27',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 }
 
 const app = initializeApp(firebaseConfig)
