@@ -1,39 +1,41 @@
 import { db } from '@/utils/firebase'
-import {
-  doc,
-  getDoc,
-  collection,
-  query,
-  where,
-  getDocs,
-} from 'firebase/firestore'
-import type { GameItem, ThemeData } from '@/types/types'
+import { doc, getDoc } from 'firebase/firestore'
+
+import type { ThemeData, GameConfig } from '@/types/types'
+
+export const fetchConfig = async (): Promise<GameConfig> => {
+  try {
+    const configDocQuery = doc(db, 'gameSettings', 'config')
+    const configSnap = await getDoc(configDocQuery)
+
+    if (configSnap.exists()) {
+      const config = configSnap.data() as GameConfig
+      console.log(config)
+      return config
+    }
+
+    return {
+      difficulties: [],
+      themes: [],
+    }
+  } catch (error) {
+    console.error('Ошибка при загрузке тем:', error)
+    throw error
+  }
+}
 
 export const fetchThemeData = async (themeId: string): Promise<ThemeData> => {
   try {
-    const themeDocRef = doc(db, 'themes', themeId)
+    const themeDocRef = doc(db, 'characters', themeId)
     const themeSnap = await getDoc(themeDocRef)
     if (!themeSnap.exists()) {
       throw new Error('Тема не найдена в базе')
     }
-
     const themeInfo = themeSnap.data()
 
-    const itemsQuery = query(
-      collection(db, 'characters'),
-      where('themeId', '==', themeId)
-    )
-    const itemsSnap = await getDocs(itemsQuery)
-
-    const items = itemsSnap.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    })) as GameItem[]
-
     return {
-      name: themeInfo.name,
       cardBackImageId: themeInfo.cardBackImageId,
-      items: items,
+      characters: themeInfo.characters,
     }
   } catch (error) {
     console.error('Ошибка при загрузке темы:', error)

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useLocation } from 'react-router'
+
 import spaceBg from '../../public/video/main-bg-video.webm'
 
 export type BackgroundType = 'image' | 'video'
@@ -9,7 +10,7 @@ export interface BackgroundConfig {
   source: string
 }
 
-export const useBodyBg = () => {
+export const useBackground = () => {
   const { pathname } = useLocation()
 
   const backgroundConfig = useMemo(() => {
@@ -17,6 +18,8 @@ export const useBodyBg = () => {
       '/': { type: 'video', source: spaceBg },
       '/login': { type: 'image', source: '' },
       '/game': { type: 'image', source: '' },
+      '/records': { type: 'image', source: '' },
+      '/settings': { type: 'image', source: '' },
     }
     return backgroundMap[pathname]
   }, [pathname])

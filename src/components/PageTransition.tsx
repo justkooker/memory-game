@@ -1,18 +1,21 @@
-import { useStore } from '@/store/store'
 import type { ReactNode } from 'react'
 
-// PageTransition.tsx — упрощаем
+import { useStore } from '@/store/store'
+
+import Loader from './Loader'
+
 const PageTransition = ({ children }: { children: ReactNode }) => {
-  const { isOverlayVisible, isLoading } = useStore()
+  const isOverlayVisible = useStore((state) => state.isOverlayVisible)
+  const isLoading = useStore((state) => state.isLoading)
 
   return (
     <>
-      {children}
       <div
         className={`overlay ${isOverlayVisible || isLoading ? 'active' : ''}`}
       >
-        {isLoading && <p className="text-white">isLoading</p>}
+        {isLoading && <Loader />}
       </div>
+      {children}
     </>
   )
 }

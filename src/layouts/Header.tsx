@@ -1,10 +1,12 @@
-import { usePageTransition } from '@/hooks/usePageTransition'
+import { useTranslation } from 'react-i18next'
+
+import BackToHomeBtn from '@/components/BackToHomeBtn'
 
 const Header = () => {
-  const { go } = usePageTransition()
+  const { t } = useTranslation()
   return (
     <div className="relative z-10">
-      <button onClick={() => go('')}>Back</button>
+      <BackToHomeBtn>{t('home-btn')}</BackToHomeBtn>
     </div>
   )
 }

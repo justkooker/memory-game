@@ -1,7 +1,7 @@
-import { useBodyBg } from '@/hooks/useBackground'
+import { useBackground } from '@/hooks/useBackground'
 
 const BackgroundRenderer = () => {
-  const { backgroundConfig } = useBodyBg()
+  const { backgroundConfig } = useBackground()
 
   if (backgroundConfig.type === 'image') {
     return (
@@ -12,7 +12,7 @@ const BackgroundRenderer = () => {
             background: `url(${backgroundConfig.source}) no-repeat center`,
           }}
         >
-          <div className="size-full absolute bg-slate-900/45"></div>
+          <div className="size-full absolute  -z-10"></div>
         </div>
       </div>
     )

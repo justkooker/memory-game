@@ -1,13 +1,16 @@
 import { useState, type ComponentProps } from 'react'
+import { useNavigate } from 'react-router'
+import { useTranslation } from 'react-i18next'
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from 'firebase/auth'
-import { auth } from '../utils/firebase'
-import { useNavigate } from 'react-router'
+
+import { auth } from '@/utils/firebase'
 
 const Auth = () => {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -59,14 +62,14 @@ const Auth = () => {
         <input
           onChange={(e) => setEmail(e.target.value)}
           type="email"
-          placeholder="Email"
+          placeholder={t('email')}
           className="p-2 rounded bg-slate-800 text-white"
           required
         />
         <input
           onChange={(e) => setPassword(e.target.value)}
           type="password"
-          placeholder="Пароль"
+          placeholder={t('password')}
           className="p-2 rounded bg-slate-800 text-white"
           required
         />
@@ -76,7 +79,7 @@ const Auth = () => {
           disabled={isLoading}
           className="p-2 rounded bg-cyan-500 text-slate-950 font-medium hover:bg-cyan-400 transition"
         >
-          {isLoading ? 'Загрузка...' : 'Зарегистрироваться'}
+          {isLoading ? `${t('loading')}...` : t('sign-up')}
         </button>
         <button
           type="button"
@@ -84,7 +87,7 @@ const Auth = () => {
           disabled={isLoading}
           className="p-2 rounded border border-cyan-500 text-cyan-500 font-medium hover:bg-cyan-500/10 transition"
         >
-          {isLoading ? 'Загрузка...' : 'Войти'}
+          {isLoading ? `${t('loading')}...` : t('login')}
         </button>
       </form>
     </section>

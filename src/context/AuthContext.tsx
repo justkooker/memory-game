@@ -5,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
 import { onAuthStateChanged, type User } from 'firebase/auth'
 import { auth } from '../utils/firebase'
 
