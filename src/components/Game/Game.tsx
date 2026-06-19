@@ -250,7 +250,7 @@ const Game = () => {
   }
 
   return (
-    <section className="relative w-full min-h-screen py-8 flex flex-col items-center justify-center font-sans select-none overflow-hidden">
+    <section className="relative w-full h-full py-3 sm:py-8 flex flex-col items-center justify-between font-sans select-none overflow-hidden">
       <div className="absolute top-10 left-10 w-72 h-72 bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none" />
 
@@ -269,9 +269,12 @@ const Game = () => {
         <ul
           className={clsx(
             'grid  w-full aspect-square list-none p-0 m-0 no-select gap-1 rounded-xl overflow-hidden',
-            isDisabled ? 'card_disabled opacity-90' : '',
-            `grid-cols-${grid.column} grid-rows-${grid.row}`
+            isDisabled ? 'card_disabled opacity-90' : ''
           )}
+          style={{
+            gridTemplateColumns: `repeat(${grid.column}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${grid.row}, minmax(0, 1fr))`,
+          }}
         >
           {cards.map(({ id }, index) => (
             <li

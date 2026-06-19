@@ -5,7 +5,7 @@ import BackToHomeBtn from '@/components/BackToHomeBtn'
 const Header = () => {
   const { t } = useTranslation()
   return (
-    <div className="relative z-10">
+    <div className="relative top-2 z-10">
       <BackToHomeBtn>{t('home-btn')}</BackToHomeBtn>
     </div>
   )

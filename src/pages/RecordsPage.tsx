@@ -94,7 +94,7 @@ const RecordsPage = () => {
   return (
     <>
       <TransitionGuard keepOverlay={isLoading} />
-      <section className="relative w-full min-h-screen bg-[#02040a] py-12 px-4 flex flex-col items-center font-sans select-none overflow-x-hidden">
+      <section className="relative w-full h-full bg-[#02040a] py-2.5 sm:py-12 px-4 flex flex-col items-center font-sans select-none overflow-x-hidden">
         <div className="absolute top-[-100px] left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none" />
 
         <div className="w-full max-w-[500px] z-10 flex flex-col gap-6">
@@ -196,7 +196,7 @@ const RecordsPage = () => {
           )}
 
           {!isLoading && sortedRecords.length > 0 && (
-            <div className="flex flex-col gap-3.5 max-h-[60vh] overflow-y-auto pr-1.5 [&::-webkit-scrollbar]:w-[5px] [&::-webkit-scrollbar-track]:bg-slate-950/20 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-cyan-500/20 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-cyan-400/60">
+            <div className="flex flex-col gap-3.5 max-h-[68vh] overflow-y-auto pr-1.5 [&::-webkit-scrollbar]:w-[5px] [&::-webkit-scrollbar-track]:bg-slate-950/20 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-cyan-500/20 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-cyan-400/60">
               {sortedRecords.map((record, index) => {
                 const isLatest = record.id === records[0]?.id || index === 0
 

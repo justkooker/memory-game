@@ -30,7 +30,7 @@ export const GameSettingsPopup = () => {
 
   return (
     <Popup>
-      <div className="w-full max-w-[280px] mx-auto p-6 rounded-2xl bg-slate-950/90 border border-cyan-500/30 shadow-[0_0_30px_rgba(6,182,212,0.15)] flex flex-col items-center gap-5 text-center select-none font-sans">
+      <div className="w-full mx-auto p-6 rounded-2xl bg-slate-950/90 border border-cyan-500/30 shadow-[0_0_30px_rgba(6,182,212,0.15)] flex flex-col items-center gap-5 text-center select-none font-sans">
         <div className="flex items-center gap-2 px-2.5 py-0.5 bg-cyan-950/40 border border-cyan-500/40 rounded-full text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400 drop-shadow-[0_0_4px_rgba(6,182,212,0.4)]">
           <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" />
           {t('popup-title-settings') || 'Configuration'}
@@ -79,7 +79,7 @@ export const GameSettingsPopup = () => {
                   key={size.label}
                   type="button"
                   onClick={() => setSelectedGrid(size.level)}
-                  className={`py-2 px-1 rounded-xl border text-xs font-bold tracking-wide transition-all duration-300 transform active:scale-95 cursor-pointer text-center
+                  className={`py-3 px-2 rounded-xl border text-xs font-bold tracking-wide transition-all duration-300 transform active:scale-95 cursor-pointer text-center
                     ${
                       isActive
                         ? 'border-cyan-400 bg-cyan-950/40 text-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.2)] drop-shadow-[0_0_4px_rgba(6,182,212,0.4)]'

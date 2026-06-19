@@ -8,7 +8,7 @@ interface BackgroudProps {
 }
 const MainLayout = ({ children }: BackgroudProps) => {
   return (
-    <div className="size-screen px-2">
+    <div className="w-screen h-[calc(h-screen - 37px)]  px-2">
       <Header />
       <BackgroundRenderer />
       <div className=""> {children}</div>

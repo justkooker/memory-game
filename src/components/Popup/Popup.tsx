@@ -14,6 +14,7 @@ const Popup = ({ children, onClose }: PopupProps) => {
     setTimeout(() => {
       setIsReady(true)
     }, 500)
+
     return () => {
       setIsReady(false)
     }
@@ -24,7 +25,7 @@ const Popup = ({ children, onClose }: PopupProps) => {
       <div
         className={clsx(
           isReady ? 'opacity-100' : 'opacity-0',
-          'transition-all duration-700 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-max px-4'
+          'transition-all duration-700 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-max'
         )}
       >
         <div className="relative">
